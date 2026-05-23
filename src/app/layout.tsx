@@ -3,6 +3,7 @@ import { Inter, Manrope } from 'next/font/google';
 import { AuthProvider } from '@/lib/auth-context';
 import { SettingsProvider } from '@/lib/settings-context';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 import JsonLd from '@/components/SEO/JsonLd';
@@ -67,6 +68,7 @@ export default function RootLayout({
           </SettingsProvider>
         </AuthProvider>
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
