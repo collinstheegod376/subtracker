@@ -130,6 +130,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const setNotification = async (key: string, value: boolean) => {
     if (key === 'pushNotifications' && value === true) {
       try {
+        if (!('Notification' in window)) {
+          alert('Push notifications are not supported in this browser.');
+          return;
+        }
+
         const permission = await Notification.requestPermission();
         if (permission === 'granted' && user) {
           const sub = await subscribeUserToPush();
@@ -144,7 +149,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         return;
       }
     } else if (key === 'pushNotifications' && value === false) {
-      await unsubscribeFromPush();
+      await unsubscribeFromPush(user?.id);
     }
     
     setNotifications(prev => ({ ...prev, [key]: value }));

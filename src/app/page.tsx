@@ -89,11 +89,11 @@ export default function Dashboard() {
           {/* Main Spending Card */}
           <motion.div 
             variants={scaleIn} 
-            className="col-span-12 lg:col-span-8 relative overflow-hidden bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[320px] sm:min-h-[400px] lg:min-h-[450px] shadow-2xl border border-white/20 dark:border-slate-700/30 group"
+            className="col-span-12 lg:col-span-8 relative overflow-hidden bg-surface-container-low dark:bg-slate-800  rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[320px] sm:min-h-[400px] lg:min-h-[450px] shadow-2xl border border-slate-100 dark:border-slate-700 group"
           >
             {/* Background decorative elements */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 dark:bg-blue-500/10 rounded-full blur-[80px] pointer-events-none"></div>
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-tertiary/10 dark:bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 dark:bg-blue-500/10 rounded-full pointer-events-none"></div>
+            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-tertiary/10 dark:bg-emerald-500/10 rounded-full pointer-events-none"></div>
 
             <div className="relative z-10 flex justify-between items-start">
               <div>
@@ -108,7 +108,7 @@ export default function Dashboard() {
                   >
                     {formatAmount(displayTotal)}
                   </motion.h3>
-                  <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 backdrop-blur-md">
+                  <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 ">
                     <span className="material-symbols-outlined text-[12px] sm:text-[14px]">trending_up</span> 
                     4.2%
                   </span>
@@ -158,11 +158,11 @@ export default function Dashboard() {
           </motion.div>
 
           <motion.div variants={fadeUp} className="col-span-12 lg:col-span-4 bg-primary dark:bg-blue-600 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 text-white flex flex-col shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700"></div>
             
             <div className="flex items-center justify-between mb-6 sm:mb-10 relative z-10">
               <h4 className="font-headline text-xl sm:text-2xl font-black">Upcoming</h4>
-              <div className="bg-white/20 p-1.5 sm:p-2 rounded-xl backdrop-blur-md">
+              <div className="bg-white/20 p-1.5 sm:p-2 rounded-xl ">
                 <span className="material-symbols-outlined text-white text-xl">event</span>
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function Dashboard() {
                   transition={{ delay: 0.4 + i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="flex gap-3 sm:gap-4 items-center group/item"
                 >
-                  <div className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-xl sm:rounded-2xl bg-white/15 backdrop-blur-md flex flex-col items-center justify-center border border-white/10 group-hover/item:bg-white/25 transition-colors">
+                  <div className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-xl sm:rounded-2xl bg-white/15  flex flex-col items-center justify-center border border-white/10 group-hover/item:bg-white/25 transition-colors">
                     <span className="text-[8px] sm:text-[10px] font-black opacity-60 leading-none mb-0.5 sm:mb-1">MAR</span>
                     <span className="font-headline font-black text-sm sm:text-base leading-none">{item.day}</span>
                   </div>
@@ -187,12 +187,12 @@ export default function Dashboard() {
                 </motion.div>
               ))}
             </div>
-            <Link href="/calendar" className="mt-6 sm:mt-10 w-full block text-center bg-white/15 hover:bg-white/25 py-3 sm:py-4 rounded-2xl sm:rounded-[1.5rem] text-[10px] font-black tracking-widest uppercase transition-all active:scale-[0.98] border border-white/10 backdrop-blur-sm">
+            <Link href="/calendar" className="mt-6 sm:mt-10 w-full block text-center bg-white/15 hover:bg-white/25 py-3 sm:py-4 rounded-2xl sm:rounded-[1.5rem] text-[10px] font-black tracking-widest uppercase transition-all active:scale-[0.98] border border-white/10 ">
               View Calendar
             </Link>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="col-span-12 lg:col-span-5 bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-10 shadow-xl border border-white/20 dark:border-slate-700/30">
+          <motion.div variants={fadeUp} className="col-span-12 lg:col-span-5 bg-surface-container-lowest dark:bg-slate-800 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-100 dark:border-slate-700">
             <h4 className="font-headline text-lg sm:text-xl font-black text-primary dark:text-white mb-6 sm:mb-8 flex items-center gap-2 sm:gap-3">
               <span className="w-1.5 h-4 sm:h-6 bg-tertiary rounded-full"></span>
               Distribution
@@ -253,7 +253,7 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="col-span-12 lg:col-span-7 bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-10 shadow-xl border border-white/20 dark:border-slate-700/30">
+          <motion.div variants={fadeUp} className="col-span-12 lg:col-span-7 bg-surface-container-lowest dark:bg-slate-800 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-100 dark:border-slate-700">
               <h4 className="font-headline text-lg sm:text-xl font-black text-primary dark:text-white uppercase tracking-tighter">Active Services</h4>
               <Link href="/subscriptions" className="text-primary dark:text-blue-400 font-black text-[10px] hover:underline tracking-widest uppercase">Overview</Link>
             <div className="space-y-3 sm:space-y-4">
@@ -263,7 +263,7 @@ export default function Dashboard() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-between p-3 sm:p-4 bg-white/40 dark:bg-slate-700/30 hover:bg-white dark:hover:bg-slate-700/60 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer group border border-transparent hover:border-slate-100 dark:hover:border-slate-600 hover:shadow-lg active:scale-[0.99]"
+                  className="flex items-center justify-between p-3 sm:p-4 bg-surface-container-low dark:bg-slate-700 hover:bg-white dark:hover:bg-slate-700/60 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer group border border-transparent hover:border-slate-100 dark:hover:border-slate-600 hover:shadow-lg active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3 sm:gap-5">
                     <div className="h-10 w-10 sm:h-14 sm:w-14 shrink-0 rounded-xl sm:rounded-2xl bg-primary/5 dark:bg-blue-500/10 flex items-center justify-center text-primary dark:text-blue-400 border border-primary/10 dark:border-blue-500/20 group-hover:scale-110 transition-transform">

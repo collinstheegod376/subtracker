@@ -19,16 +19,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
   }, [loading, user, router]);
 
-  if (isSupabaseConfigured && loading) {
+  if (isSupabaseConfigured && (loading || !user)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-surface dark:bg-[#0f1115]">
         <div className="w-8 h-8 rounded-full border-4 border-primary dark:border-blue-400 border-t-transparent animate-spin"></div>
       </div>
     );
-  }
-
-  if (isSupabaseConfigured && !user) {
-    return null;
   }
 
   return (

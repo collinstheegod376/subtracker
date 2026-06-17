@@ -367,7 +367,7 @@ export default function Analytics() {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="col-span-1 bg-primary text-on-primary p-5 sm:p-6 rounded-2xl shadow-md relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
               <span className="material-symbols-outlined text-tertiary-fixed-dim mb-3 sm:mb-4 block text-xl">lightbulb</span>
               <h4 className="font-headline font-bold text-base sm:text-lg mb-1.5 sm:mb-2 relative z-10">Editorial Insight</h4>
               <p className="text-[11px] sm:text-sm font-body opacity-90 leading-relaxed mb-4 sm:mb-6 relative z-10">

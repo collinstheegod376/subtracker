@@ -113,7 +113,7 @@ export default function Settings() {
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start relative">
           <motion.div variants={fadeUp} className="lg:col-span-4 lg:sticky lg:top-24 z-20">
-            <div className="bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20 dark:border-slate-700/30 flex flex-row lg:flex-col gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-3 lg:pb-6">
+            <div className="bg-surface-container-low dark:bg-slate-800  rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-100 dark:border-slate-700 flex flex-row lg:flex-col gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-3 lg:pb-6">
               {tabs.map(tab => (
                 <button
                   key={tab.id}
@@ -121,7 +121,7 @@ export default function Settings() {
                   className={`flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl transition-all duration-300 font-black text-xs sm:text-sm whitespace-nowrap lg:whitespace-normal group ${
                     activeTab === tab.id 
                       ? 'bg-primary text-white shadow-2xl shadow-primary/20 scale-[1.02]' 
-                      : 'text-slate-500 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-700/50'
+                      : 'text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700/50'
                   }`}
                 >
                   <span className={`material-symbols-outlined text-xl sm:text-2xl transition-transform duration-300 ${activeTab === tab.id ? 'scale-110' : 'group-hover:scale-110'}`} style={activeTab === tab.id ? { fontVariationSettings: "'FILL' 1" } : {}}>{tab.icon}</span>
@@ -134,7 +134,7 @@ export default function Settings() {
           <motion.div variants={fadeUp} className="lg:col-span-8 space-y-6 sm:space-y-8">
             {/* Account Tab */}
             {activeTab === 'account' && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-white/20 dark:border-slate-700/30 space-y-8 sm:space-y-10">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="bg-surface-container-lowest dark:bg-slate-800 p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-slate-100 dark:border-slate-700 space-y-8 sm:space-y-10">
                 <div className="border-b border-slate-200/50 dark:border-slate-700/50 pb-4 sm:pb-6">
                   <h3 className="font-headline font-black text-xl sm:text-2xl text-primary dark:text-white tracking-tight">Personal Details</h3>
                 </div>
@@ -163,7 +163,7 @@ export default function Settings() {
                         placeholder="Image URL..."
                         value={avatarUrl} 
                         onChange={(e) => setAvatarUrl(e.target.value)}
-                        className="flex-1 bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm text-primary dark:text-white transition-all backdrop-blur-md" 
+                        className="flex-1 bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm text-primary dark:text-white transition-all " 
                       />
                       <button 
                         type="button"
@@ -179,19 +179,19 @@ export default function Settings() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                   <div className="space-y-2 sm:space-y-3">
                     <label className="block text-[9px] sm:text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] opacity-80">First Name</label>
-                    <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)} className="w-full bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
+                    <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)} className="w-full bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
                   </div>
                   <div className="space-y-2 sm:space-y-3">
                     <label className="block text-[9px] sm:text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] opacity-80">Last Name</label>
-                    <input type="text" value={lastName} onChange={e => setLastName(e.target.value)} className="w-full bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
+                    <input type="text" value={lastName} onChange={e => setLastName(e.target.value)} className="w-full bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
                   </div>
                   <div className="sm:col-span-2 space-y-2 sm:space-y-3">
                     <label className="block text-[9px] sm:text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] opacity-80">Primary Email Address</label>
-                    <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
+                    <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" />
                   </div>
                 </div>
 
-                <div className="pt-4 sm:pt-6 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/40 p-4 sm:p-6 -m-6 sm:-m-8 lg:-m-12 mt-6 sm:mt-10 rounded-b-3xl lg:rounded-b-[3rem] border-t border-slate-200/30 dark:border-slate-700/30">
+                <div className="pt-4 sm:pt-6 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900 p-4 sm:p-6 -m-6 sm:-m-8 lg:-m-12 mt-6 sm:mt-10 rounded-b-3xl lg:rounded-b-[3rem] border-t border-slate-200/30 dark:border-slate-700">
                   <div className="flex items-center gap-2">
                     {saveStatus === 'saved' && (
                       <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center gap-1.5 sm:gap-2 text-emerald-600 dark:text-emerald-400 font-black text-[10px] sm:text-xs">
@@ -215,14 +215,14 @@ export default function Settings() {
 
             {/* Preferences Tab */}
             {activeTab === 'preferences' && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-white/20 dark:border-slate-700/30 space-y-8 sm:space-y-10">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-surface-container-lowest dark:bg-slate-800 p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-slate-100 dark:border-slate-700 space-y-8 sm:space-y-10">
                 <h3 className="font-headline font-black text-xl sm:text-2xl text-primary dark:text-white tracking-tight border-b border-white/10 pb-4 sm:pb-6">App Preferences</h3>
                 <div className="space-y-4">
                   {[
                     { key: 'darkMode', title: 'Aesthetic: Dark', desc: 'Sleek dark interface for reduced strain', value: darkMode, setter: setDarkMode },
                     { key: 'compactView', title: 'Layout: Compact', desc: 'Maximize information density', value: compactView, setter: setCompactView }
                   ].map((item) => (
-                    <div key={item.key} className="flex justify-between items-center p-4 sm:p-6 bg-white/40 dark:bg-slate-900/40 border border-white/20 dark:border-slate-700/30 rounded-2xl sm:rounded-3xl group hover:border-primary/20 transition-all duration-300">
+                    <div key={item.key} className="flex justify-between items-center p-4 sm:p-6 bg-surface-container-low dark:bg-slate-900 border border-slate-100 dark:border-slate-700 rounded-2xl sm:rounded-3xl group hover:border-primary/20 transition-all duration-300">
                       <div className="flex-1 pr-4">
                         <h4 className="font-black text-primary dark:text-white text-sm sm:text-base tracking-tight">{item.title}</h4>
                         <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 sm:mt-1 font-medium">{item.desc}</p>
@@ -240,7 +240,7 @@ export default function Settings() {
                           className={`py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl text-[10px] sm:text-xs font-black transition-all border ${
                             currency === curr 
                               ? 'bg-primary text-white border-primary shadow-lg scale-105' 
-                              : 'bg-white/50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 border-transparent hover:bg-white dark:hover:bg-slate-700'
+                              : 'bg-white/50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-transparent hover:bg-white dark:hover:bg-slate-700'
                           }`}
                         >
                           {curr}
@@ -254,7 +254,7 @@ export default function Settings() {
 
             {/* Notifications Tab */}
             {activeTab === 'notifications' && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-white/20 dark:border-slate-700/30 space-y-8 sm:space-y-10">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-surface-container-lowest dark:bg-slate-800 p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-slate-100 dark:border-slate-700 space-y-8 sm:space-y-10">
                 <h3 className="font-headline font-black text-xl sm:text-2xl text-primary dark:text-white tracking-tight border-b border-white/10 pb-4 sm:pb-6">Smart Alerts</h3>
                 <div className="grid grid-cols-1 gap-3 sm:gap-4">
                   {[
@@ -264,7 +264,7 @@ export default function Settings() {
                     { key: 'weeklySummary', title: 'Strategic Recap', desc: 'Weekly efficiency report' },
                     { key: 'dormantWarning', title: 'Utility Analysis', desc: 'Alerts for zero usage' }
                   ].map((notif) => (
-                    <div key={notif.key} className="flex justify-between items-center p-4 sm:p-6 bg-white/40 dark:bg-slate-900/40 border border-white/20 dark:border-slate-700/30 rounded-2xl sm:rounded-3xl group hover:border-primary/20 transition-all duration-300">
+                    <div key={notif.key} className="flex justify-between items-center p-4 sm:p-6 bg-surface-container-low dark:bg-slate-900 border border-slate-100 dark:border-slate-700 rounded-2xl sm:rounded-3xl group hover:border-primary/20 transition-all duration-300">
                       <div className="flex-1 pr-4">
                         <h4 className="font-black text-primary dark:text-white text-sm sm:text-base tracking-tight">{notif.title}</h4>
                         <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 sm:mt-1 font-medium">{notif.desc}</p>
@@ -278,16 +278,16 @@ export default function Settings() {
 
             {/* Security Tab */}
             {activeTab === 'security' && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-white/20 dark:border-slate-700/30 space-y-8 sm:space-y-10">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-surface-container-lowest dark:bg-slate-800 p-6 sm:p-8 lg:p-12 rounded-3xl lg:rounded-[3rem] shadow-xl border border-slate-100 dark:border-slate-700 space-y-8 sm:space-y-10">
                 <h3 className="font-headline font-black text-xl sm:text-2xl text-primary dark:text-white tracking-tight border-b border-white/10 pb-4 sm:pb-6">Account Fortress</h3>
                 <div className="space-y-6">
                   <div className="space-y-2 sm:space-y-3">
                     <label className="block text-[9px] sm:text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] opacity-80">Current Password</label>
-                    <input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} className="w-full bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" placeholder="••••••••" />
+                    <input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} className="w-full bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2 sm:space-y-3">
                     <label className="block text-[9px] sm:text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] opacity-80">New Access Code</label>
-                    <input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} className="w-full bg-white/50 dark:bg-slate-900/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" placeholder="Min. 6 characters" />
+                    <input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} className="w-full bg-surface-container-low dark:bg-slate-900 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 border border-slate-100 dark:border-slate-700/50 focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm font-bold text-primary dark:text-white transition-all" placeholder="Min. 6 characters" />
                   </div>
                   {pwStatus && pwStatus !== 'saving' && (
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={`text-[10px] sm:text-xs font-black uppercase tracking-widest ${pwStatus.toLowerCase().includes('updated') ? 'text-emerald-500' : 'text-rose-500'}`}>{pwStatus}</motion.p>
@@ -318,7 +318,7 @@ export default function Settings() {
             {/* Billing Tab */}
             {activeTab === 'billing' && (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="bg-primary dark:bg-blue-600 rounded-3xl lg:rounded-[3rem] p-6 sm:p-10 lg:p-14 text-white shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
                 <div className="relative z-10 flex flex-col h-full gap-8 sm:gap-12">
                   <div className="flex justify-between items-start">
                     <div>
@@ -326,17 +326,17 @@ export default function Settings() {
                       <h4 className="font-headline text-2xl sm:text-4xl lg:text-5xl font-black mt-2 sm:mt-3">Pro Access</h4>
                       <p className="text-xs sm:text-sm font-medium opacity-80 mt-1 sm:mt-2">Unlimited tracking enabled.</p>
                     </div>
-                    <div className="bg-white/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl backdrop-blur-md">
+                    <div className="bg-white/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl ">
                       <span className="text-[9px] sm:text-[10px] font-black tracking-widest uppercase">Active</span>
                     </div>
                   </div>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 mt-2">
-                    <div className="bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl lg:rounded-[2rem] border border-white/5">
+                    <div className="bg-white/10  p-4 sm:p-6 rounded-2xl lg:rounded-[2rem] border border-white/5">
                       <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-60">Annual Cycle</span>
                       <p className="text-lg sm:text-2xl font-black mt-1 sm:mt-2 font-headline">$9.99<span className="text-xs sm:text-sm opacity-60 font-medium">/mo</span></p>
                     </div>
-                    <div className="bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl lg:rounded-[2rem] border border-white/5">
+                    <div className="bg-white/10  p-4 sm:p-6 rounded-2xl lg:rounded-[2rem] border border-white/5">
                       <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-60">Next Cycle</span>
                       <p className="text-lg sm:text-2xl font-black mt-1 sm:mt-2 font-headline">Apr 2026</p>
                     </div>

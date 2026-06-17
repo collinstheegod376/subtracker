@@ -11,6 +11,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [showResetOption, setShowResetOption] = useState(false);
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
   const router = useRouter();
@@ -18,11 +19,13 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setShowResetOption(false);
     setLoading(true);
     const { error } = await signIn(email, password);
     setLoading(false);
     if (error) {
-      setError(error.message || 'Invalid credentials');
+      setError('Email or password is incorrect. Please try again.');
+      setShowResetOption(true);
     } else {
       router.push('/');
     }
@@ -45,7 +48,12 @@ export default function Login() {
 
           {error && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="bg-error-container text-on-error-container text-xs font-medium px-4 py-3 rounded-xl mb-4">
-              {error}
+              <p>{error}</p>
+              {showResetOption && (
+                <Link href={`/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ''}`} className="mt-2 inline-block font-bold text-primary hover:underline">
+                  Reset your password
+                </Link>
+              )}
             </motion.div>
           )}
 
@@ -71,7 +79,7 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full bg-surface-container-high dark:bg-slate-700 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-surface-tint dark:focus:ring-blue-500 outline-none text-on-surface dark:text-white placeholder:text-slate-400 transition-all"
-                placeholder="••••••••"
+                placeholder="Password"
                 required
               />
             </div>

@@ -82,7 +82,7 @@ export default function Header({ toggleMobile }: { toggleMobile: () => void }) {
   };
 
   return (
-    <header className="fixed top-0 right-0 w-full lg:w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex justify-between items-center px-4 lg:px-8 shadow-sm dark:shadow-none border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
+    <header className="fixed top-0 right-0 w-full lg:w-[calc(100%-16rem)] h-16 z-40 bg-white dark:bg-slate-900 flex justify-between items-center px-4 lg:px-8 shadow-sm dark:shadow-none border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
       <div className="flex items-center gap-4 flex-1">
         <button className="lg:hidden text-outline dark:text-slate-400 hover:text-primary transition-colors" onClick={toggleMobile}>
           <span className="material-symbols-outlined">menu</span>

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/lib/auth-context';
 import Link from 'next/link';
@@ -12,19 +12,23 @@ export default function ForgotPassword() {
   const [loading, setLoading] = useState(false);
   const { resetPassword } = useAuth();
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const emailParam = params.get('email');
+    if (emailParam) setEmail(emailParam);
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setMessage('');
     setLoading(true);
-    
     const { error } = await resetPassword(email);
     setLoading(false);
-    
     if (error) {
-      setError(error.message || 'Failed to send reset email');
+      setError(error.message || 'Failed to send reset email. Please try again.');
     } else {
-      setMessage('Password reset link sent! Check your inbox.');
+      setMessage('Password reset link sent. Check your inbox.');
     }
   };
 

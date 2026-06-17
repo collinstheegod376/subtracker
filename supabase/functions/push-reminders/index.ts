@@ -66,13 +66,13 @@ serve(async (req) => {
             JSON.stringify({
               title,
               body,
-              url: `/subscriptions/${sub.id}`
+              url: `/subscriptions`
             })
           );
         } catch (err) {
           console.error(`Error sending push to ${reg.endpoint}:`, err);
-          // If 410 Gone, remove from DB
-          if (err.statusCode === 410) {
+          // If subscription is gone or invalid, remove it from DB.
+          if (err.statusCode === 404 || err.statusCode === 410) {
             await supabase.from('push_subscriptions').delete().eq('id', reg.id);
           }
         }

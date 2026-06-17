@@ -23,7 +23,7 @@ export default function DonationPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-2 relative">
           {/* Donation Info */}
           <motion.div variants={fadeUp} className="bg-primary dark:bg-blue-600 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
             <div className="relative z-10">
               <span className="material-symbols-outlined text-3xl mb-4 block opacity-80">volunteer_activism</span>
               <h3 className="font-headline text-2xl font-black mb-3">Help Us Grow</h3>
@@ -31,11 +31,11 @@ export default function DonationPage() {
                 SUB TRACK is a free tool built with passion. Your support helps us maintain servers, add new features, and keep the app running smoothly for everyone.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="https://github.com/collinstheegod376/subtracker" target="_blank" rel="noopener noreferrer" className="bg-white/20 hover:bg-white/30 backdrop-blur-md px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all border border-white/10 flex items-center gap-2">
+                <a href="https://github.com/collinstheegod376/subtracker" target="_blank" rel="noopener noreferrer" className="bg-white/20 hover:bg-white/30  px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all border border-white/10 flex items-center gap-2">
                   <span className="material-symbols-outlined text-base">star</span>
                   Star on GitHub
                 </a>
-                <button className="bg-white/10 hover:bg-white/20 backdrop-blur-md px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all border border-white/10 flex items-center gap-2">
+                <button className="bg-white/10 hover:bg-white/20  px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all border border-white/10 flex items-center gap-2">
                   <span className="material-symbols-outlined text-base">share</span>
                   Share App
                 </button>

@@ -130,11 +130,11 @@ export default function CalendarPage() {
             <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary dark:text-white tracking-tight">Calendar</h2>
           </div>
           <div className="flex gap-3">
-            <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl px-4 py-2 rounded-2xl border border-white/20 dark:border-slate-700/30 text-center">
+            <div className="bg-surface-container-lowest dark:bg-slate-800 px-4 py-2 rounded-2xl border border-slate-100 dark:border-slate-700 text-center">
               <p className="text-[9px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Renewals</p>
               <p className="text-lg font-black text-primary dark:text-white font-headline">{totalRenewals}</p>
             </div>
-            <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl px-4 py-2 rounded-2xl border border-white/20 dark:border-slate-700/30 text-center">
+            <div className="bg-surface-container-lowest dark:bg-slate-800 px-4 py-2 rounded-2xl border border-slate-100 dark:border-slate-700 text-center">
               <p className="text-[9px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">This Month</p>
               <p className="text-lg font-black text-primary dark:text-white font-headline">{formatAmount(totalAmount)}</p>
             </div>
@@ -150,7 +150,7 @@ export default function CalendarPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="lg:col-span-8 bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl p-5 sm:p-6 lg:p-8 shadow-xl border border-white/20 dark:border-slate-700/30"
+              className="lg:col-span-8 bg-surface-container-lowest dark:bg-slate-800 rounded-3xl p-5 sm:p-6 lg:p-8 shadow-xl border border-slate-100 dark:border-slate-700"
             >
               {/* Month Navigation */}
               <div className="flex justify-between items-center mb-6">
@@ -199,7 +199,7 @@ export default function CalendarPage() {
                           ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]'
                           : hasRenewals
                           ? 'bg-primary/5 dark:bg-primary/10 border-primary/20 dark:border-primary/30 hover:border-primary/40'
-                          : 'bg-white/40 dark:bg-slate-900/40 border-slate-100 dark:border-slate-700/50 hover:bg-white/80 dark:hover:bg-slate-800/60'
+                          : 'bg-surface-container-low dark:bg-slate-900 border-slate-100 dark:border-slate-700/50 hover:bg-white dark:hover:bg-slate-800'
                       }`}
                     >
                       <span className={`text-xs sm:text-sm font-bold ${
@@ -243,7 +243,7 @@ export default function CalendarPage() {
                     exit={{ opacity: 0, x: -20 }}
                     className="bg-primary dark:bg-blue-600 rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden"
                   >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl" />
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16" />
                     <div className="relative z-10">
                       <p className="text-[10px] font-black uppercase tracking-widest opacity-60 mb-1">Selected Date</p>
                       <h4 className="font-headline text-2xl font-black mb-4">
@@ -257,7 +257,7 @@ export default function CalendarPage() {
                       ) : (
                         <div className="space-y-3">
                           {selectedSubs.map((sub) => (
-                            <div key={sub.id} className="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+                            <div key={sub.id} className="bg-white/15  rounded-2xl p-4 border border-white/10">
                               <div className="flex justify-between items-start">
                                 <div>
                                   <p className="font-bold text-sm">{sub.name}</p>
@@ -275,7 +275,7 @@ export default function CalendarPage() {
               </AnimatePresence>
 
               {/* Upcoming Renewals List */}
-              <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-white/20 dark:border-slate-700/30">
+              <div className="bg-surface-container-lowest dark:bg-slate-800 rounded-3xl p-6 shadow-xl border border-slate-100 dark:border-slate-700">
                 <h4 className="font-headline text-lg font-black text-primary dark:text-white mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>schedule</span>
                   Upcoming
@@ -293,7 +293,7 @@ export default function CalendarPage() {
                           key={sub.id}
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="flex items-center gap-3 p-3 bg-white/40 dark:bg-slate-900/40 rounded-2xl border border-white/20 dark:border-slate-700/30 hover:border-primary/20 transition-all"
+                          className="flex items-center gap-3 p-3 bg-surface-container-low dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-primary/20 transition-all"
                         >
                           <div className="w-10 h-10 rounded-xl bg-primary/5 dark:bg-blue-500/10 flex flex-col items-center justify-center shrink-0 border border-primary/10 dark:border-blue-500/20">
                             <span className="text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase leading-none">{MONTH_NAMES[renewDate.getMonth()].slice(0, 3)}</span>
@@ -319,7 +319,7 @@ export default function CalendarPage() {
               </div>
 
               {/* Quick Navigate */}
-              <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-white/20 dark:border-slate-700/30">
+              <div className="bg-surface-container-lowest dark:bg-slate-800 rounded-3xl p-6 shadow-xl border border-slate-100 dark:border-slate-700">
                 <h4 className="font-headline text-sm font-black text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-widest">Quick Jump</h4>
                 <div className="flex flex-wrap gap-2">
                   {[0, 1, 2].map(offset => {
@@ -333,7 +333,7 @@ export default function CalendarPage() {
                         className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
                           isActive
                             ? 'bg-primary text-white shadow-lg'
-                            : 'bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 border border-slate-100 dark:border-slate-700/50'
+                            : 'bg-surface-container-low dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 border border-slate-100 dark:border-slate-700/50'
                         }`}
                       >
                         {MONTH_NAMES[m].slice(0, 3)} {y}

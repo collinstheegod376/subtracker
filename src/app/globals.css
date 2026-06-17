@@ -51,15 +51,14 @@
     background: linear-gradient(135deg, #00153e 0%, #002867 100%);
   }
   .glass-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    background: #ffffff;
+    border: 1px solid rgb(226 232 240);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
   .dark .glass-card {
-    background: rgba(15, 23, 42, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    background: rgb(30 41 59);
+    border: 1px solid rgb(51 65 85);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
   }
   .glow-border:hover {
     box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);

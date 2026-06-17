@@ -117,8 +117,7 @@ All amounts across the app update automatically.
 
 ## 🔔 Notifications
 
-Notifications are powered by **Supabase Realtime**. The `notifications` table supports types:
-- `renewal` — Upcoming subscription renewals
+Notifications are powered by **Supabase Realtime**. The `notifications` table supports types:- `renewal` — Upcoming subscription renewals
 - `price_change` — Price increase alerts
 - `dormant` — Unused service warnings
 - `info` — General notifications

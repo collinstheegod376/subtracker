@@ -168,7 +168,7 @@ export default function SubscriptionsList() {
           ))}
         </div>
 
-        <motion.div variants={fadeUp} className="mt-8 lg:mt-12 p-5 sm:p-6 lg:p-8 glass-card dark:bg-slate-800/50 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6 border border-slate-100 dark:border-slate-700/50">
+        <motion.div variants={fadeUp} className="mt-8 lg:mt-12 p-5 sm:p-6 lg:p-8 glass-card dark:bg-slate-800 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6 border border-slate-100 dark:border-slate-700/50">
           <div className="flex items-center gap-4 lg:gap-6">
             <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16 shrink-0 rounded-full primary-gradient flex items-center justify-center text-white shadow-xl">
               <span className="material-symbols-outlined text-xl sm:text-2xl lg:text-3xl">payments</span>

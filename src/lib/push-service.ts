@@ -1,6 +1,7 @@
 import { supabase } from './supabase';
 
 const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || '';
+const SERVICE_WORKER_READY_TIMEOUT_MS = 8000;
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -22,11 +23,23 @@ export async function subscribeUserToPush() {
     throw new Error('Service Workers are not supported in this browser');
   }
 
+  if (!('PushManager' in window)) {
+    throw new Error('Push notifications are not supported in this browser');
+  }
+
+  if (!window.isSecureContext) {
+    throw new Error('Push notifications require HTTPS or localhost');
+  }
+
+  if (process.env.NODE_ENV === 'development') {
+    throw new Error('Push notifications require a production build because the PWA service worker is disabled in development');
+  }
+
   if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.includes('replace')) {
     throw new Error('Please configure a valid VAPID PUBLIC KEY in your .env file');
   }
 
-  const registration = await navigator.serviceWorker.ready;
+  const registration = await waitForServiceWorkerReady();
   
   // Check for existing subscription
   const existingSub = await registration.pushManager.getSubscription();
@@ -59,11 +72,30 @@ export async function saveSubscriptionToSupabase(subscription: PushSubscription,
   if (error) throw error;
 }
 
-export async function unsubscribeFromPush() {
-  const registration = await navigator.serviceWorker.ready;
+export async function unsubscribeFromPush(userId?: string) {
+  const registration = await waitForServiceWorkerReady();
   const subscription = await registration.pushManager.getSubscription();
   if (subscription) {
+    const endpoint = subscription.endpoint;
     await subscription.unsubscribe();
-    // In a real app, you'd also remove it from Supabase here
+
+    if (userId) {
+      await supabase
+        .from('push_subscriptions')
+        .delete()
+        .eq('user_id', userId)
+        .eq('endpoint', endpoint);
+    }
   }
+}
+
+function waitForServiceWorkerReady() {
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise<never>((_, reject) => {
+      window.setTimeout(() => {
+        reject(new Error('Service worker was not ready. Reload the app after installing the PWA service worker.'));
+      }, SERVICE_WORKER_READY_TIMEOUT_MS);
+    }),
+  ]);
 }
